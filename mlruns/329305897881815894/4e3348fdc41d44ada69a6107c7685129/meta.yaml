@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/maxweiland/Desktop/Coding Projects/churn_ml_deployment/mlruns/329305897881815894/4e3348fdc41d44ada69a6107c7685129/artifacts
+end_time: 1779874986764
+entry_point_name: ''
+experiment_id: '329305897881815894'
+lifecycle_stage: active
+run_id: 4e3348fdc41d44ada69a6107c7685129
+run_name: MLP
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779874986535
+status: 3
+tags: []
+user_id: maxweiland

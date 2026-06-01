@@ -12,8 +12,5 @@ __pycache__/
 *.pyo
 
 # Big artifacts we don't want in git
-mlruns/
-mlflow.db
-artifacts/
 data/raw/
 data/processed/

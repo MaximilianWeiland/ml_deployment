@@ -1,0 +1,8 @@
+artifact_location: file:///Users/maxweiland/Desktop/Coding Projects/churn_ml_deployment/mlruns/329305897881815894
+creation_time: 1779874957101
+experiment_id: '329305897881815894'
+last_update_time: 1779874957101
+lifecycle_stage: active
+name: Churn - Architecture Comparison
+trace_location: null
+workspace: default
