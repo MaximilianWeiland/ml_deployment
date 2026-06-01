@@ -18,8 +18,7 @@ COPY . .
 RUN uv sync --frozen --no-dev
 
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app/src \
-    MLFLOW_TRACKING_URI=sqlite:////app/mlflow.db
+    PYTHONPATH=/app/src
 
 # 7. Expose FastAPI port
 EXPOSE 8000
