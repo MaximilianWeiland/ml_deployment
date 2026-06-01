@@ -26,5 +26,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/netflix-churn-classifiction:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/netflix-churn-classifiction:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/netflix-churn-classification:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/netflix-churn-classification:${{ github.sha }}
