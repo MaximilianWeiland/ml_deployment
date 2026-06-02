@@ -5,7 +5,7 @@ import pandas as pd
 from src.data.preprocess import preprocess_data
 from src.features.build_features import build_features
 
-_ARTIFACTS = os.path.join(os.path.dirname(__file__), "..", "..", "artifacts")
+_ARTIFACTS = os.path.join(os.path.dirname(__file__), "models")
 
 model = joblib.load(os.path.join(_ARTIFACTS, "model.pkl"))
 preprocessing = joblib.load(os.path.join(_ARTIFACTS, "preprocessing.pkl"))

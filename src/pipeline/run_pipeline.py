@@ -74,11 +74,9 @@ def main(args):
 
         # save feature metadata for serving consistency both locally and to MLflow
         import json, joblib
-        artifacts_dir = os.path.join(project_root, "artifacts")
-        os.makedirs(artifacts_dir, exist_ok=True)
+        models_dir = os.path.join(project_root, "src", "service", "models")
+        os.makedirs(models_dir, exist_ok=True)
         feature_cols = list(df_enc.drop(columns=[target]).columns)
-        with open(os.path.join(artifacts_dir, "feature_columns.json"), "w") as f:
-            json.dump(feature_cols, f)
         mlflow.log_text("\n".join(feature_cols), artifact_file="feature_columns.txt")
 
         # save preprocessing artifacts for serving pipeline
@@ -86,8 +84,8 @@ def main(args):
             "feature_columns": feature_cols,
             "target": target
         }
-        joblib.dump(preprocessing_artifact, os.path.join(artifacts_dir, "preprocessing.pkl"))
-        mlflow.log_artifact(os.path.join(artifacts_dir, "preprocessing.pkl"))
+        joblib.dump(preprocessing_artifact, os.path.join(models_dir, "preprocessing.pkl"))
+        mlflow.log_artifact(os.path.join(models_dir, "preprocessing.pkl"))
         print(f"Saved {len(feature_cols)} feature columns for serving consistency")
 
         # split the data into training and test set (stratified split)
@@ -111,10 +109,14 @@ def main(args):
         # train the model with the optimized hyperparameters
         print("Training XGBoost model...")
         t0 = time.time()
-        _ = train_evaluate_model(X_train, y_train, X_test, y_test, best_params, args.threshold)
+        model = train_evaluate_model(X_train, y_train, X_test, y_test, best_params, args.threshold)
         train_time = time.time() - t0
         mlflow.log_metric("train_time", train_time)
         print(f"Model trained in {train_time:.2f} seconds")
+
+        # export model to service/models so inference.py picks it up
+        joblib.dump(model, os.path.join(models_dir, "model.pkl"))
+        print(f"Model saved to src/service/models/model.pkl")
 
 
 if __name__ == "__main__":
